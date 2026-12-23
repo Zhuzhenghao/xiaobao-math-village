@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fd5ff"/>
+      <stop offset="65%" stop-color="#d7f3ff"/>
+      <stop offset="66%" stop-color="#7fd06b"/>
+      <stop offset="100%" stop-color="#58b048"/>
+    </linearGradient>
+    <linearGradient id="apple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b57"/>
+      <stop offset="100%" stop-color="#d63128"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="408" cy="108" r="46" fill="#ffd94a"/>
+  <path d="M256 146c-46-48-156-38-164 62-8 94 64 218 128 242 16 6 24-6 36-6s20 12 36 6c64-24 136-148 128-242-8-100-118-110-164-62z" fill="url(#apple)" stroke="#8c1f19" stroke-width="14"/>
+  <ellipse cx="190" cy="235" rx="22" ry="44" transform="rotate(-20 190 235)" fill="#ffffff" opacity="0.35"/>
+  <path d="M256 146c8-56 48-84 92-84-8 48-42 82-92 84z" fill="#52b848" stroke="#2c7a26" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 150c-6-36-18-62-34-78" fill="none" stroke="#6b4423" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="212" cy="285" r="14" fill="#4a2315"/>
+  <circle cx="300" cy="285" r="14" fill="#4a2315"/>
+  <circle cx="208" cy="280" r="5" fill="#ffffff"/>
+  <circle cx="296" cy="280" r="5" fill="#ffffff"/>
+  <path d="M228 326c16 18 40 18 56 0" fill="none" stroke="#4a2315" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="182" cy="312" rx="18" ry="10" fill="#ff9e9e" opacity="0.7"/>
+  <ellipse cx="330" cy="312" rx="18" ry="10" fill="#ff9e9e" opacity="0.7"/>
+</svg>

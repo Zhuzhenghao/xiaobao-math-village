@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Production build & PWA output
+dist/
+
+# Local env & editor files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local scratch & legacy archive (excluded from open-source repo)
+bc315c19a0e3f05873ce58fcdb0e8f72.png
+legacy/

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8fd5ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小宝的数学村" />
+  <title>小宝的数学村 Pro · 宝宝数学启蒙小游戏</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-root" aria-hidden="true"></div>
+    <header id="hud" class="hud is-hidden" aria-label="小宝的硬币和物品"></header>
+    <div id="ui-overlay" class="ui-overlay"></div>
+    <div id="narrator" class="narrator is-hidden" role="button" tabindex="0" aria-live="polite"></div>
+    <div id="question-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="算一算"></div>
+    <div id="explore-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="数学小探索"></div>
+    <div id="parent-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="家长中心"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </div>
+  <noscript>这个小游戏需要开启 JavaScript 才能玩哦。</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
