@@ -1,0 +1,27 @@
+name: 🐛 Bug 反馈 (Bug Report)
+description: 反馈游戏体验、语音播报、触控或显示问题
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 宝宝或家长在玩哪个场景/玩具时遇到了什么问题？
+      placeholder: 例如：在 iPad Safari 上点「小熊小兔分苹果」没有声音……
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与浏览器
+      placeholder: 例如：iPad Air / Safari 18 或 Windows / Chrome 130
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开首页进入……
+        2. 点击……
+        3. 看到……

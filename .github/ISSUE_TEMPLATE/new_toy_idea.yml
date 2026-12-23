@@ -1,0 +1,39 @@
+name: 🧸 新数学玩具创意 (New Toy Idea)
+description: 提议一个适合 3–6 岁儿童的“玩具优先、零惩罚”数学探索玩法
+labels: ["enhancement", "toy-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提议新的儿童数学玩具！请记住我们的原则（详见 `AGENTS.md`）：**玩具优先于题目、零惩罚喜剧反馈、3 秒上手**。
+  - type: input
+    id: toy_name
+    attributes:
+      label: 玩具名字（用孩子听得懂的故事语言）
+      placeholder: 例如：魔法彩虹果汁机 / 机器人拍手节奏机
+    validations:
+      required: true
+  - type: dropdown
+    id: paradigm
+    attributes:
+      label: 属于哪种互动范式？
+      options:
+        - 喂养与分享 (Feed & Share)
+        - 魔法机器 (Magic Machine)
+        - 节奏与音乐 (Rhythm & Pattern)
+        - 惊喜发现与可玩小屋 (Peek-a-Boo & Playable Home)
+        - 其他创新玩法
+    validations:
+      required: true
+  - type: textarea
+    id: gameplay
+    attributes:
+      label: 怎么玩？点错/多放/少放时会发生什么好玩的事？
+      placeholder: 描述 4 岁宝宝点一下会发生什么动画、声音和搞笑角色反馈……
+    validations:
+      required: true
+  - type: input
+    id: math_concept
+    attributes:
+      label: 背后隐含的数学兴趣概念 (Stealth Math)
+      placeholder: 例如：5 以内分合、ABAB 规律、轻重平衡、图形拼搭

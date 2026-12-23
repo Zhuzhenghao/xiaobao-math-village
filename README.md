@@ -1,5 +1,12 @@
 # 小宝的数学村 (Xiaobao's Math Village)
 
+[![CI](https://github.com/Zhuzhenghao/xiaobao-math-village/actions/workflows/ci.yml/badge.svg)](https://github.com/Zhuzhenghao/xiaobao-math-village/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/Zhuzhenghao/xiaobao-math-village/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Zhuzhenghao/xiaobao-math-village/actions/workflows/deploy-pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-4fae4c)](https://zhuzhenghao.github.io/xiaobao-math-village/)
+
+> 🎮 **在线直接玩（支持手机 / iPad 添加到主屏幕离线畅玩）**：https://zhuzhenghao.github.io/xiaobao-math-village/
+
 面向 **4 岁+ 学龄前儿童** 的开源数学兴趣启蒙互动游戏，基于 **Vite + TypeScript + PixiJS 8 + WebAudio + PWA** 构建。
 
 核心理念不是“披着游戏皮的口算刷题”，而是遵循 **玩具优先（Toy-First）、零惩罚喜剧反馈、五格阵感数、音阶同构** 的儿童启蒙设计宪章（详见 [AGENTS.md](./AGENTS.md)），让孩子在玩耍与角色故事中自然爱上数字。
