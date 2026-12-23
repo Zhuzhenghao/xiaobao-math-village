@@ -12,7 +12,3 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
-
-# Local scratch & legacy archive (excluded from open-source repo)
-bc315c19a0e3f05873ce58fcdb0e8f72.png
-legacy/
