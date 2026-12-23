@@ -25,7 +25,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit tests
+      - name: Lint and format check (Biome)
+        run: npm run lint
+
+      - name: Run unit and UI interaction tests
         run: npm test
 
       - name: Type-check and production build

@@ -362,7 +362,7 @@ class MathVillageApp {
       this.narrate(
         this.state.apples > 0
           ? `篮子里有 ${this.state.apples} 个红彤彤的大苹果，闻起来香喷喷的！`
-          : '篮子里还没有苹果，去苹果园照顾小树吧！'
+          : '篮子里还没有苹果，去苹果园照顾小树吧！',
       );
     } else if (toy === 'water') {
       this.sound.water();
@@ -374,7 +374,7 @@ class MathVillageApp {
       this.narrate(
         this.state.goods.milk > 0
           ? '咕咚咕咚！小宝喝了一口香甜的牛奶，真好喝呀！'
-          : '家里还没有牛奶呢，去集市买一盒香香的牛奶吧！'
+          : '家里还没有牛奶呢，去集市买一盒香香的牛奶吧！',
       );
     } else if (toy === 'bread') {
       this.sound.gulp();
@@ -382,7 +382,7 @@ class MathVillageApp {
       this.narrate(
         this.state.goods.bread > 0
           ? '咔哧咔哧！松松软软的面包真好吃呀！'
-          : '家里还没有面包呢，去集市买一个香喷喷的面包吧！'
+          : '家里还没有面包呢，去集市买一个香喷喷的面包吧！',
       );
     } else if (toy === 'ball') {
       if (this.state.goods.ball > 0) {

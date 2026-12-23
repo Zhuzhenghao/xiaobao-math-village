@@ -27,10 +27,46 @@ describe('adaptive learning engine', () => {
     expect(classifyExpression({ start: 6, steps: [{ op: '+', n: 4 }], answer: 10 })).toBe('makeTen');
     expect(classifyExpression({ start: 7, steps: [{ op: '-', n: 3 }], answer: 4 })).toBe('sub2');
     expect(classifyExpression({ start: 5, steps: [{ op: '-', n: 5 }], answer: 0 })).toBe('subZero');
-    expect(classifyExpression({ start: 2, steps: [{ op: '+', n: 3 }, { op: '+', n: 4 }], answer: 9 })).toBe('add3');
-    expect(classifyExpression({ start: 9, steps: [{ op: '-', n: 2 }, { op: '-', n: 3 }], answer: 4 })).toBe('sub3');
-    expect(classifyExpression({ start: 5, steps: [{ op: '+', n: 4 }, { op: '-', n: 3 }], answer: 6 })).toBe('addSub');
-    expect(classifyExpression({ start: 8, steps: [{ op: '-', n: 3 }, { op: '+', n: 2 }], answer: 7 })).toBe('subAdd');
+    expect(
+      classifyExpression({
+        start: 2,
+        steps: [
+          { op: '+', n: 3 },
+          { op: '+', n: 4 },
+        ],
+        answer: 9,
+      }),
+    ).toBe('add3');
+    expect(
+      classifyExpression({
+        start: 9,
+        steps: [
+          { op: '-', n: 2 },
+          { op: '-', n: 3 },
+        ],
+        answer: 4,
+      }),
+    ).toBe('sub3');
+    expect(
+      classifyExpression({
+        start: 5,
+        steps: [
+          { op: '+', n: 4 },
+          { op: '-', n: 3 },
+        ],
+        answer: 6,
+      }),
+    ).toBe('addSub');
+    expect(
+      classifyExpression({
+        start: 8,
+        steps: [
+          { op: '-', n: 3 },
+          { op: '+', n: 2 },
+        ],
+        answer: 7,
+      }),
+    ).toBe('subAdd');
   });
 
   it('tracks mastery, streaks, mistakes, and identifies weak patterns', () => {

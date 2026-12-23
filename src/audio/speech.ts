@@ -12,7 +12,9 @@ function pickVoiceForLocale(voices: SpeechSynthesisVoice[], locale: Locale): Spe
   let best: SpeechSynthesisVoice | null = null;
   let bestScore = -1;
   for (const v of voices) {
-    const lang = String(v.lang || '').toLowerCase().replace('_', '-');
+    const lang = String(v.lang || '')
+      .toLowerCase()
+      .replace('_', '-');
     let score = 0;
     if (lang === 'zh-cn' || lang === 'zh-hans-cn' || lang === 'cmn-hans-cn') score += 12;
     else if (lang.startsWith('zh') || lang.startsWith('cmn')) score += 6;

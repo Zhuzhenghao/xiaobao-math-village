@@ -26,15 +26,7 @@ export type IconName =
   | 'home'
   | 'bulb';
 
-export type MathPattern =
-  | 'add2'
-  | 'sub2'
-  | 'subZero'
-  | 'add3'
-  | 'sub3'
-  | 'addSub'
-  | 'subAdd'
-  | 'makeTen';
+export type MathPattern = 'add2' | 'sub2' | 'subZero' | 'add3' | 'sub3' | 'addSub' | 'subAdd' | 'makeTen';
 
 export interface ExprStep {
   op: '+' | '-';

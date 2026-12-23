@@ -33,12 +33,16 @@ export const numberBondToy: ToyPlugin<NumberBondChallenge> = {
             ? '哇，好多呀！分小熊一点吧～'
             : `我有 ${rightCount} 个大苹果！`;
 
-      const leftItems = Array.from({ length: leftCount }, (_, i) =>
-        `<button type="button" class="ex-token is-bond-apple" data-move="to-right" aria-label="分给小兔">${icon}<span class="ex-token-num">${i + 1}</span></button>`
+      const leftItems = Array.from(
+        { length: leftCount },
+        (_, i) =>
+          `<button type="button" class="ex-token is-bond-apple" data-move="to-right" aria-label="分给小兔">${icon}<span class="ex-token-num">${i + 1}</span></button>`,
       ).join('');
 
-      const rightItems = Array.from({ length: rightCount }, (_, i) =>
-        `<button type="button" class="ex-token is-bond-apple" data-move="to-left" aria-label="分给小熊">${icon}<span class="ex-token-num">${i + 1}</span></button>`
+      const rightItems = Array.from(
+        { length: rightCount },
+        (_, i) =>
+          `<button type="button" class="ex-token is-bond-apple" data-move="to-left" aria-label="分给小熊">${icon}<span class="ex-token-num">${i + 1}</span></button>`,
       ).join('');
 
       const starBadges: string[] = [];
@@ -47,7 +51,7 @@ export const numberBondToy: ToyPlugin<NumberBondChallenge> = {
         starBadges.push(
           found
             ? `<span class="ex-way-pill is-found">🌟 ${found[0]} 和 ${found[1]}</span>`
-            : `<span class="ex-way-pill">☆ 小星星</span>`
+            : `<span class="ex-way-pill">☆ 小星星</span>`,
         );
       }
 
@@ -117,11 +121,7 @@ export const numberBondToy: ToyPlugin<NumberBondChallenge> = {
           leftCount -= 1;
           const r = c.total - leftCount;
           ctx.scalePop(r);
-          ctx.speak(
-            leftCount === 0
-              ? `小熊盘子空啦，小兔有 ${r} 个苹果！`
-              : `小熊 ${leftCount} 个，小兔 ${r} 个`
-          );
+          ctx.speak(leftCount === 0 ? `小熊盘子空啦，小兔有 ${r} 个苹果！` : `小熊 ${leftCount} 个，小兔 ${r} 个`);
           render();
         });
       });
@@ -132,11 +132,7 @@ export const numberBondToy: ToyPlugin<NumberBondChallenge> = {
           leftCount += 1;
           const r = c.total - leftCount;
           ctx.scalePop(leftCount);
-          ctx.speak(
-            r === 0
-              ? `小兔盘子空啦，小熊有 ${leftCount} 个苹果！`
-              : `小熊 ${leftCount} 个，小兔 ${r} 个`
-          );
+          ctx.speak(r === 0 ? `小兔盘子空啦，小熊有 ${leftCount} 个苹果！` : `小熊 ${leftCount} 个，小兔 ${r} 个`);
           render();
         });
       });

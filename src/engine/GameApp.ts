@@ -1,7 +1,7 @@
 import { Application, Container } from 'pixi.js';
 import { loadXiaobaoTexture } from './artFactory';
-import { ParticleSystem, type ParticleKind } from './ParticleSystem';
-import { BaseScene, WORLD_H, WORLD_W } from './scenes/BaseScene';
+import { type ParticleKind, ParticleSystem } from './ParticleSystem';
+import { type BaseScene, WORLD_H, WORLD_W } from './scenes/BaseScene';
 
 export class GameApp {
   private app!: Application;
@@ -48,10 +48,7 @@ export class GameApp {
     const scale = Math.min(vw / WORLD_W, vh / WORLD_H);
     const fillScale = Math.max(scale, Math.min(vw / WORLD_W, vh / WORLD_H));
     this.worldRoot.scale.set(fillScale);
-    this.worldRoot.position.set(
-      (vw - WORLD_W * fillScale) / 2,
-      (vh - WORLD_H * fillScale) / 2
-    );
+    this.worldRoot.position.set((vw - WORLD_W * fillScale) / 2, (vh - WORLD_H * fillScale) / 2);
   }
 
   setScene(scene: BaseScene): void {

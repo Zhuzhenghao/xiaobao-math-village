@@ -1,10 +1,4 @@
-import {
-  ALL_PATTERNS,
-  PATTERN_LABELS,
-  getPatternMastery,
-  getTodayStats,
-  getWeakPatterns,
-} from '../core/adaptive';
+import { ALL_PATTERNS, getPatternMastery, getTodayStats, getWeakPatterns, PATTERN_LABELS } from '../core/adaptive';
 import { applyAgePreset } from '../core/mathEngine';
 import { exportAllData, importAllData } from '../core/storage';
 import type { AgePreset, DifficultyRange, GameSettings, GameState, LearningProfile, Locale } from '../core/types';
@@ -14,7 +8,11 @@ export interface ParentModalCallbacks {
   onUpdateSettings: (next: GameSettings) => void;
   onResetGame: () => void;
   onResetProfile: () => void;
-  onImportData: (payload: { state: GameState | null; settings: GameSettings | null; profile: LearningProfile | null }) => void;
+  onImportData: (payload: {
+    state: GameState | null;
+    settings: GameSettings | null;
+    profile: LearningProfile | null;
+  }) => void;
   onClose: () => void;
 }
 
@@ -162,7 +160,7 @@ export class ParentModal {
                   <div class="p-mistake-item">
                     <span class="p-m-expr">${m.exprText} = <strong>${m.answer}</strong></span>
                     <span class="p-m-chosen">宝宝选了 ${m.chosen}</span>
-                  </div>`
+                  </div>`,
                 )
                 .join('')
         }
@@ -204,7 +202,7 @@ export class ParentModal {
             ${([5, 10, 20] as DifficultyRange[])
               .map(
                 (v) =>
-                  `<button type="button" class="p-seg-btn${this.settings.maxNumber === v ? ' is-on' : ''}" data-max="${v}">${v}以内</button>`
+                  `<button type="button" class="p-seg-btn${this.settings.maxNumber === v ? ' is-on' : ''}" data-max="${v}">${v}以内</button>`,
               )
               .join('')}
           </div>
@@ -247,7 +245,7 @@ export class ParentModal {
             ]
               .map(
                 (r) =>
-                  `<button type="button" class="p-seg-btn${Math.abs(this.settings.speechRate - r.v) < 0.05 ? ' is-on' : ''}" data-rate="${r.v}">${r.label}</button>`
+                  `<button type="button" class="p-seg-btn${Math.abs(this.settings.speechRate - r.v) < 0.05 ? ' is-on' : ''}" data-rate="${r.v}">${r.label}</button>`,
               )
               .join('')}
           </div>

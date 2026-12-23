@@ -1,6 +1,6 @@
 {
   "name": "xiaobao-math-village",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "license": "MIT",
   "description": "小宝的数学村 — 面向 4 岁+ 儿童的开源数学兴趣启蒙游戏 (Vite + TypeScript + PixiJS 8 + PWA)",
   "repository": {
@@ -13,12 +13,17 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "biome check src",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src"
   },
   "dependencies": {
     "pixi.js": "^8.8.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "jsdom": "^29.1.1",
     "typescript": "^5.8.2",
     "vite": "^6.2.0",
     "vite-plugin-pwa": "^0.21.1",

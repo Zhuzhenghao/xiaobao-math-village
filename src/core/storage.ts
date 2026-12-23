@@ -20,12 +20,17 @@ export function loadSettings(): GameSettings {
           : DEFAULT_SETTINGS.maxNumber;
       return {
         maxNumber,
-        allowThreeTerms: typeof parsed.allowThreeTerms === 'boolean' ? parsed.allowThreeTerms : DEFAULT_SETTINGS.allowThreeTerms,
+        allowThreeTerms:
+          typeof parsed.allowThreeTerms === 'boolean' ? parsed.allowThreeTerms : DEFAULT_SETTINGS.allowThreeTerms,
         wrongPenalty: typeof parsed.wrongPenalty === 'boolean' ? parsed.wrongPenalty : DEFAULT_SETTINGS.wrongPenalty,
-        adaptiveFocus: typeof parsed.adaptiveFocus === 'boolean' ? parsed.adaptiveFocus : DEFAULT_SETTINGS.adaptiveFocus,
+        adaptiveFocus:
+          typeof parsed.adaptiveFocus === 'boolean' ? parsed.adaptiveFocus : DEFAULT_SETTINGS.adaptiveFocus,
         soundOn: typeof parsed.soundOn === 'boolean' ? parsed.soundOn : DEFAULT_SETTINGS.soundOn,
         bgmOn: typeof parsed.bgmOn === 'boolean' ? parsed.bgmOn : DEFAULT_SETTINGS.bgmOn,
-        speechRate: typeof parsed.speechRate === 'number' ? Math.max(0.7, Math.min(1.2, parsed.speechRate)) : DEFAULT_SETTINGS.speechRate,
+        speechRate:
+          typeof parsed.speechRate === 'number'
+            ? Math.max(0.7, Math.min(1.2, parsed.speechRate))
+            : DEFAULT_SETTINGS.speechRate,
         locale: normalizeLocale(parsed.locale),
       };
     }
@@ -124,7 +129,7 @@ export function exportAllData(state: GameState, settings: GameSettings, profile:
       profile,
     },
     null,
-    2
+    2,
   );
 }
 

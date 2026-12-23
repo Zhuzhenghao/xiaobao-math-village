@@ -1,4 +1,4 @@
-import { checkCountPick, type CountPickChallenge } from '../core/exploreEngine';
+import { type CountPickChallenge, checkCountPick } from '../core/exploreEngine';
 import { iconSvg } from '../ui/icons';
 import type { ToyContext, ToyPlugin } from './types';
 
@@ -23,7 +23,7 @@ export const countPickToy: ToyPlugin<CountPickChallenge> = {
           `<button type="button" class="ex-token is-in-basket" data-basket-id="${id}" aria-label="从篮子拿回">
             ${icon}
             <span class="ex-token-num">${idx + 1}</span>
-          </button>`
+          </button>`,
         );
       });
 
@@ -39,12 +39,11 @@ export const countPickToy: ToyPlugin<CountPickChallenge> = {
         poolTokens.push(
           `<button type="button" class="ex-token is-in-pool${taken ? ' is-taken' : ''}" data-pool-id="${id}" ${taken ? 'disabled' : ''} aria-label="放进篮子">
             ${icon}
-          </button>`
+          </button>`,
         );
       }
 
-      const moodEmoji =
-        pickMood === 'happy' ? '🥳' : pickMood === 'few' ? '🥺' : pickMood === 'many' ? '🤪' : '😊';
+      const moodEmoji = pickMood === 'happy' ? '🥳' : pickMood === 'few' ? '🥺' : pickMood === 'many' ? '🤪' : '😊';
 
       ctx.container.innerHTML = `
         <div class="q-card ex-card">

@@ -1,22 +1,6 @@
-import type {
-  DailyLog,
-  GameSettings,
-  LearningProfile,
-  MathExpr,
-  MathPattern,
-  SkillStat,
-} from './types';
+import type { DailyLog, GameSettings, LearningProfile, MathExpr, MathPattern, SkillStat } from './types';
 
-export const ALL_PATTERNS: MathPattern[] = [
-  'add2',
-  'sub2',
-  'subZero',
-  'add3',
-  'sub3',
-  'addSub',
-  'subAdd',
-  'makeTen',
-];
+export const ALL_PATTERNS: MathPattern[] = ['add2', 'sub2', 'subZero', 'add3', 'sub3', 'addSub', 'subAdd', 'makeTen'];
 
 export const PATTERN_LABELS: Record<MathPattern, { title: string; example: string }> = {
   add2: { title: '两数加法', example: '3 + 4' },
@@ -144,7 +128,7 @@ export function recordAttempt(
     chosen: number;
     harvestedCycle?: boolean;
     now?: number;
-  }
+  },
 ): LearningProfile {
   const now = args.now ?? Date.now();
   const next: LearningProfile = {
@@ -209,7 +193,7 @@ export function pickAdaptivePattern(
   profile: LearningProfile,
   settings: GameSettings,
   solvedCount: number,
-  rng: () => number
+  rng: () => number,
 ): MathPattern {
   const allowThree = settings.allowThreeTerms && solvedCount >= 2;
   const candidates: MathPattern[] = ['add2', 'sub2'];

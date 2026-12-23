@@ -1,17 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   APPLES_PER_HARVEST,
-  DEFAULT_SETTINGS,
-  JOBS,
-  JOB_REWARD,
-  MARKET_ITEMS,
-  ROBOT_COST,
   applyAgePreset,
   applySuccess,
   applyWrong,
   buildBuyQuestion,
   buildRobotQuestion,
   buildSaleQuestion,
+  DEFAULT_SETTINGS,
   evaluate,
   expressionSpeech,
   expressionText,
@@ -21,9 +17,13 @@ import {
   getMoneyMax,
   getOrchardStep,
   getRobotCost,
+  JOB_REWARD,
+  JOBS,
+  MARKET_ITEMS,
   makeJobQuestion,
   newState,
   normalizeState,
+  ROBOT_COST,
   rebuildAfterWrong,
   useFertilizer,
   usePesticide,
@@ -96,7 +96,14 @@ describe('mathEngine core invariants', () => {
   });
 
   it('formats expression text and speech properly', () => {
-    const e = { start: 8, steps: [{ op: '-' as const, n: 2 }, { op: '+' as const, n: 1 }], answer: 7 };
+    const e = {
+      start: 8,
+      steps: [
+        { op: '-' as const, n: 2 },
+        { op: '+' as const, n: 1 },
+      ],
+      answer: 7,
+    };
     expect(expressionText(e)).toBe('8 － 2 ＋ 1');
     expect(expressionSpeech(e)).toBe('8 减 2 加 1');
   });

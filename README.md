@@ -48,6 +48,11 @@ npm run build    # TypeScript 严格检查 + Vite PWA 生产构建
 │   └── __tests__/            # Vitest 单元测试
 ```
 
-## 开源协议
+## 开源协议与素材合规
 
-本项目基于 [MIT License](./LICENSE) 开源。欢迎家长、教育者与开发者一起贡献更多有趣的儿童数学玩具！
+- **代码与合成素材**：所有源代码、原创 SVG 图标（`src/ui/icons.ts`）、PixiJS 矢量场景（`src/engine/`）及 WebAudio 实时合成音乐/音效（`src/audio/`）均基于 [MIT License](./LICENSE) 开源。
+- **角色插画**：`public/assets/xiaobao.png` 与 `public/assets/xiaobao-avatar.png` 为项目原创角色素材；引擎同时内置了纯矢量回退绘制（`artFactory.ts`），支持完全零位图部署。
+- **质量门禁**：本项目启用 Biome 代码规范、Vitest 领域单测 + jsdom 玩具交互测试及 GitHub Actions 自动验证（`npm run lint && npm test && npm run build`）。
+- **Windows 快速启动**：可直接运行 `scripts/play-windows.bat`。
+
+欢迎家长、教育者与开发者一起贡献更多有趣的儿童数学玩具！

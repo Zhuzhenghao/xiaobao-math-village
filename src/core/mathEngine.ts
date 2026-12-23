@@ -387,9 +387,23 @@ export function generateExpression(opts: GenExprOptions = {}): MathExpr {
     return { start: target + 1, steps: [{ op: '-', n: 1 }], answer: target };
   }
   if (target >= 3) {
-    return { start: target - 2, steps: [{ op: '+', n: 1 }, { op: '+', n: 1 }], answer: target };
+    return {
+      start: target - 2,
+      steps: [
+        { op: '+', n: 1 },
+        { op: '+', n: 1 },
+      ],
+      answer: target,
+    };
   }
-  return { start: target + 2, steps: [{ op: '-', n: 1 }, { op: '-', n: 1 }], answer: target };
+  return {
+    start: target + 2,
+    steps: [
+      { op: '-', n: 1 },
+      { op: '-', n: 1 },
+    ],
+    answer: target,
+  };
 }
 
 export function describeJob(job: JobDef, expr: MathExpr): string {
@@ -427,7 +441,7 @@ export function makeJobQuestion(
     settings?: GameSettings;
     profile?: LearningProfile;
     rng?: () => number;
-  } = {}
+  } = {},
 ): Question | null {
   const settings = opts.settings || DEFAULT_SETTINGS;
   const moneyMax = getMoneyMax(settings);
@@ -479,7 +493,7 @@ export function makeJobQuestion(
 export function buildBuyQuestion(
   state: GameState,
   itemId: MarketItemId,
-  settings: GameSettings = DEFAULT_SETTINGS
+  settings: GameSettings = DEFAULT_SETTINGS,
 ): Question | null {
   const item = itemById(itemId);
   if (!item || state.money < item.price) return null;
@@ -504,10 +518,7 @@ export function buildBuyQuestion(
   };
 }
 
-export function buildRobotQuestion(
-  state: GameState,
-  settings: GameSettings = DEFAULT_SETTINGS
-): Question | null {
+export function buildRobotQuestion(state: GameState, settings: GameSettings = DEFAULT_SETTINGS): Question | null {
   const cost = getRobotCost(settings);
   if (state.money < cost) return null;
   const expr: MathExpr = {
@@ -533,7 +544,7 @@ export function buildRobotQuestion(
 
 export function buildSaleQuestion(
   state: GameState,
-  opts: { settings?: GameSettings; rng?: () => number } = {}
+  opts: { settings?: GameSettings; rng?: () => number } = {},
 ): Question | null {
   const settings = opts.settings || DEFAULT_SETTINGS;
   const moneyMax = getMoneyMax(settings);
@@ -572,7 +583,7 @@ export function buildSaleQuestion(
 
 export function applyWrong(
   state: GameState,
-  settings: GameSettings = DEFAULT_SETTINGS
+  settings: GameSettings = DEFAULT_SETTINGS,
 ): { state: GameState; deducted: number } {
   const next = cloneState(state);
   next.wrong += 1;
@@ -587,7 +598,7 @@ export function applyWrong(
 export function rebuildAfterWrong(
   state: GameState,
   q: Question | null,
-  settings: GameSettings = DEFAULT_SETTINGS
+  settings: GameSettings = DEFAULT_SETTINGS,
 ): Question | null {
   if (!q) return null;
   const moneyMax = getMoneyMax(settings);
@@ -612,7 +623,7 @@ export interface SuccessResult {
 export function applySuccess(
   state: GameState,
   q: Question | null,
-  settings: GameSettings = DEFAULT_SETTINGS
+  settings: GameSettings = DEFAULT_SETTINGS,
 ): SuccessResult {
   if (!q) return { ok: false, reason: 'bad-question', state };
   const moneyMax = getMoneyMax(settings);

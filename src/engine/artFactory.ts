@@ -16,7 +16,7 @@ export function createLabelPill(
   bgColor = 0xfffaf0,
   borderColor = 0xc8322b,
   textColor = 0x4a2f18,
-  fontSize = 22
+  fontSize = 22,
 ): Container {
   const wrap = new Container();
   const text = new Text({
@@ -35,7 +35,9 @@ export function createLabelPill(
   const h = text.height + padY * 2;
   const bg = new Graphics();
   bg.roundRect(-w / 2, -h / 2 + 3, w, h, h / 2).fill({ color: 0x000000, alpha: 0.12 });
-  bg.roundRect(-w / 2, -h / 2, w, h, h / 2).fill(bgColor).stroke({ color: borderColor, width: 3.5 });
+  bg.roundRect(-w / 2, -h / 2, w, h, h / 2)
+    .fill(bgColor)
+    .stroke({ color: borderColor, width: 3.5 });
   wrap.addChild(bg, text);
   return wrap;
 }
@@ -336,7 +338,9 @@ export function createMarketStall(scale = 1): Container {
   }
   // Apples on display
   for (let i = -2; i <= 2; i++) {
-    g.circle(i * 22, 6, 10).fill(0xe63932).stroke({ color: 0x8c1914, width: 2 });
+    g.circle(i * 22, 6, 10)
+      .fill(0xe63932)
+      .stroke({ color: 0x8c1914, width: 2 });
   }
   root.addChild(g);
   return root;
@@ -355,7 +359,12 @@ export function createCottonFactory(scale = 1): Container {
   // Sawtooth blue roof
   for (let i = 0; i < 3; i++) {
     const x = -74 + i * 48;
-    g.moveTo(x, -22).lineTo(x + 24, -50).lineTo(x + 48, -22).closePath().fill(0x4b93d6).stroke({ color: 0x265c8c, width: 3 });
+    g.moveTo(x, -22)
+      .lineTo(x + 24, -50)
+      .lineTo(x + 48, -22)
+      .closePath()
+      .fill(0x4b93d6)
+      .stroke({ color: 0x265c8c, width: 3 });
   }
   // Windows & door
   g.roundRect(-56, -4, 30, 26, 6).fill(0xbfe8ff).stroke({ color: 0x5c7a94, width: 3 });
@@ -414,7 +423,9 @@ export function createRiceField(scale = 1): Container {
     for (let col = 0; col < 5; col++) {
       const rx = -66 + col * 26;
       const ry = -6 + row * 24;
-      g.moveTo(rx, ry + 16).lineTo(rx, ry - 6).stroke({ color: 0x5c9e38, width: 3 });
+      g.moveTo(rx, ry + 16)
+        .lineTo(rx, ry - 6)
+        .stroke({ color: 0x5c9e38, width: 3 });
       g.ellipse(rx + 4, ry - 8, 7, 4).fill(0xffcc33);
     }
   }

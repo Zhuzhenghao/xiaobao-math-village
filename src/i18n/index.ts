@@ -1,4 +1,4 @@
-import { MESSAGES, type Locale, type MessageDict } from './messages';
+import { type Locale, MESSAGES, type MessageDict } from './messages';
 
 export type { Locale, MessageDict };
 

@@ -1,5 +1,5 @@
 :root {
-  --font: 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --cream: #fffaf0;
   --cream-dark: #f5e5c4;
   --ink: #4a2f18;
@@ -79,7 +79,10 @@ button {
   font-weight: 900;
   font-size: 20px;
   padding: 14px 28px;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    filter 0.15s ease;
   white-space: nowrap;
 }
 
@@ -95,21 +98,27 @@ button {
 .btn-primary {
   background: linear-gradient(#ffb84d, #ff8a1f);
   color: #fff;
-  box-shadow: 0 6px 0 var(--orange-dark), 0 10px 20px rgba(201, 102, 13, 0.28);
+  box-shadow:
+    0 6px 0 var(--orange-dark),
+    0 10px 20px rgba(201, 102, 13, 0.28);
   text-shadow: 0 2px 0 rgba(140, 64, 0, 0.35);
 }
 
 .btn-blue {
   background: linear-gradient(#6db7f2, #3f8fd6);
   color: #fff;
-  box-shadow: 0 5px 0 var(--blue-dark), 0 8px 16px rgba(36, 95, 143, 0.24);
+  box-shadow:
+    0 5px 0 var(--blue-dark),
+    0 8px 16px rgba(36, 95, 143, 0.24);
   text-shadow: 0 2px 0 rgba(20, 60, 95, 0.32);
 }
 
 .btn-green {
   background: linear-gradient(#6fd06a, #44a848);
   color: #fff;
-  box-shadow: 0 5px 0 var(--green-dark), 0 8px 16px rgba(47, 122, 42, 0.24);
+  box-shadow:
+    0 5px 0 var(--green-dark),
+    0 8px 16px rgba(47, 122, 42, 0.24);
   text-shadow: 0 2px 0 rgba(20, 80, 20, 0.32);
 }
 
@@ -183,9 +192,16 @@ button {
 }
 
 @keyframes hudBump {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.18); background: #fff0a6; }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+    background: #fff0a6;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .hud-meta {
@@ -277,7 +293,9 @@ button {
   font-size: clamp(36px, 6vw, 58px);
   font-weight: 900;
   color: #fff;
-  text-shadow: 0 4px 0 #c9660d, 0 8px 20px rgba(74, 47, 24, 0.28);
+  text-shadow:
+    0 4px 0 #c9660d,
+    0 8px 20px rgba(74, 47, 24, 0.28);
   letter-spacing: 2px;
 }
 
@@ -439,7 +457,9 @@ button {
   border-radius: 18px;
   padding: 10px 12px;
   text-align: left;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease;
 }
 
 .market-card:hover {
@@ -525,7 +545,10 @@ button {
 
 .home-card.is-toy {
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+  transition:
+    transform 0.12s ease,
+    border-color 0.14s ease,
+    background 0.14s ease;
 }
 
 .home-card.is-toy:hover {
@@ -545,10 +568,19 @@ button {
 }
 
 @keyframes toyBounce {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.16) translateY(-8px); background: #fff0a6; }
-  70% { transform: scale(0.96) translateY(0); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.16) translateY(-8px);
+    background: #fff0a6;
+  }
+  70% {
+    transform: scale(0.96) translateY(0);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .home-card .icon {
@@ -585,8 +617,12 @@ button {
 }
 
 @keyframes speakPulse {
-  from { transform: scale(1); }
-  to { transform: scale(1.22); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.22);
+  }
 }
 
 .narr-text {
@@ -853,7 +889,10 @@ button {
   border: 2px solid rgba(227, 197, 143, 0.7);
   background: #fff;
   padding: 0;
-  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+  transition:
+    transform 0.14s ease,
+    background 0.14s ease,
+    border-color 0.14s ease;
 }
 
 .count-item .icon {
@@ -956,7 +995,9 @@ button {
   font-size: clamp(20px, 2.8vw, 28px);
   font-weight: 900;
   box-shadow: 0 4px 0 #d9b677;
-  transition: transform 0.08s ease, background 0.1s ease;
+  transition:
+    transform 0.08s ease,
+    background 0.1s ease;
 }
 
 .q-num:active {
@@ -986,8 +1027,14 @@ button {
 }
 
 @keyframes pulseGlow {
-  from { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 154, 60, 0.5); }
-  to { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(255, 154, 60, 0); }
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 154, 60, 0.5);
+  }
+  to {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 10px rgba(255, 154, 60, 0);
+  }
 }
 
 .q-tip {
@@ -1149,9 +1196,15 @@ button {
   transition: width 0.3s ease;
 }
 
-.p-bar-fill.is-good { background: var(--green); }
-.p-bar-fill.is-mid { background: var(--orange); }
-.p-bar-fill.is-weak { background: var(--red-bright); }
+.p-bar-fill.is-good {
+  background: var(--green);
+}
+.p-bar-fill.is-mid {
+  background: var(--orange);
+}
+.p-bar-fill.is-weak {
+  background: var(--red-bright);
+}
 
 .p-mistakes {
   display: flex;
@@ -1200,7 +1253,7 @@ button {
   border-radius: 14px;
 }
 
-.p-toggle-row input[type='checkbox'] {
+.p-toggle-row input[type="checkbox"] {
   width: 24px;
   height: 24px;
   accent-color: var(--blue);
@@ -1344,7 +1397,9 @@ button {
   align-items: center;
   justify-content: center;
   padding: 0;
-  transition: transform 0.12s ease, opacity 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    opacity 0.15s ease;
 }
 
 .ex-token .icon {
@@ -1417,9 +1472,15 @@ button {
   color: #fff;
 }
 
-.ex-bond-num.is-red { background: #e85d56; }
-.ex-bond-num.is-blue { background: var(--blue); }
-.ex-bond-total { background: var(--green); }
+.ex-bond-num.is-red {
+  background: #e85d56;
+}
+.ex-bond-num.is-blue {
+  background: var(--blue);
+}
+.ex-bond-total {
+  background: var(--green);
+}
 
 .ex-baskets-row {
   display: grid;

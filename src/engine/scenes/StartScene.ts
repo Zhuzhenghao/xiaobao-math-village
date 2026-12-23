@@ -1,4 +1,4 @@
-import { Container } from 'pixi.js';
+import type { Container } from 'pixi.js';
 import { createAppleTree, createRedHouse, createXiaobao, drawSkyAndHills } from '../artFactory';
 import { BaseScene } from './BaseScene';
 

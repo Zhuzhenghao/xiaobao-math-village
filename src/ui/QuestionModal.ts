@@ -2,7 +2,10 @@ import type { Question } from '../core/types';
 import { iconSvg } from './icons';
 
 function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
+  return value.replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] || ch,
+  );
 }
 
 export interface QuestionModalCallbacks {
@@ -93,7 +96,7 @@ export class QuestionModal {
               ${icon}
               <span class="count-badge" aria-hidden="true"></span>
               <span class="count-x" aria-hidden="true">×</span>
-            </button>`
+            </button>`,
           );
         }
         // Subtle 5-frame empty slots when a group has <= 5 items to nurture subitizing

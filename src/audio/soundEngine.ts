@@ -12,22 +12,15 @@ export class SoundEngine {
 
   // Pentatonic cheerful village melody (C major pentatonic)
   private readonly melody = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 659.25, 523.25, 0,
-    783.99, 880.0, 783.99, 659.25,
-    587.33, 523.25, 440.0, 0,
+    523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 0, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25, 440.0, 0,
   ];
-  private readonly bass = [
-    261.63, 0, 196.0, 0,
-    220.0, 0, 196.0, 0,
-    261.63, 0, 220.0, 0,
-    196.0, 0, 261.63, 0,
-  ];
+  private readonly bass = [261.63, 0, 196.0, 0, 220.0, 0, 196.0, 0, 261.63, 0, 220.0, 0, 196.0, 0, 261.63, 0];
 
   private ensure(): AudioContext | null {
     try {
       if (!this.ctx) {
-        const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const AC =
+          window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         if (!AC) return null;
         this.ctx = new AC();
       }
@@ -123,7 +116,7 @@ export class SoundEngine {
       659.25, // E5 (Mi)
       698.46, // F5 (Fa)
       783.99, // G5 (Sol)
-      880.0,  // A5 (La)
+      880.0, // A5 (La)
       987.77, // B5 (Ti)
       1046.5, // C6 (Do)
       1174.66, // D6

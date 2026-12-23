@@ -1,5 +1,5 @@
+import { itemById, JOBS, jobById, MARKET_ITEMS } from './mathEngine';
 import type { GameSettings, IconName, JobId, MarketItemId } from './types';
-import { JOBS, MARKET_ITEMS, itemById, jobById } from './mathEngine';
 
 export type ExploreMode = 'count-pick' | 'number-bond' | 'compare';
 
@@ -49,7 +49,7 @@ function randInt(rng: () => number, min: number, max: number): number {
 export function buildCountPickChallenge(
   jobId: JobId,
   settings: Pick<GameSettings, 'maxNumber'>,
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
 ): CountPickChallenge {
   const job = jobById(jobId) || JOBS[0];
   const maxTarget = settings.maxNumber <= 5 ? 5 : 7;
@@ -76,7 +76,7 @@ export function buildCountPickChallenge(
  */
 export function checkCountPick(
   challenge: CountPickChallenge,
-  picked: number
+  picked: number,
 ): { ok: boolean; status: 'exact' | 'too-few' | 'too-many'; diff: number; feedback: string } {
   if (picked === challenge.target) {
     return {
@@ -109,7 +109,7 @@ export function checkCountPick(
  */
 export function buildNumberBondChallenge(
   settings: Pick<GameSettings, 'maxNumber'>,
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
 ): NumberBondChallenge {
   const minTotal = 3;
   const maxTotal = settings.maxNumber <= 5 ? 5 : 6;
@@ -131,7 +131,7 @@ export function buildNumberBondChallenge(
 export function evaluateNumberBondSplit(
   total: number,
   left: number,
-  discovered: Array<[number, number]>
+  discovered: Array<[number, number]>,
 ): {
   valid: boolean;
   isNew: boolean;
@@ -173,12 +173,9 @@ export function evaluateNumberBondSplit(
  * Build a "Compare" (比一比: 一一对应看够不够/差几个) challenge for the Market.
  * Can be seeded with actual player money & a specific item, or generated randomly.
  */
-export function buildCompareChallenge(opts: {
-  money?: number;
-  itemId?: MarketItemId;
-  settings?: Pick<GameSettings, 'maxNumber'>;
-  rng?: () => number;
-} = {}): CompareChallenge {
+export function buildCompareChallenge(
+  opts: { money?: number; itemId?: MarketItemId; settings?: Pick<GameSettings, 'maxNumber'>; rng?: () => number } = {},
+): CompareChallenge {
   const rng = opts.rng || Math.random;
   const maxN = (opts.settings?.maxNumber ?? 5) <= 5 ? 5 : 8;
 

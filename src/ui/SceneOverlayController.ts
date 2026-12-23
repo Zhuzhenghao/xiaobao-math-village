@@ -1,11 +1,11 @@
 import {
+  getMoneyMax,
+  getOrchardStep,
   JOBS,
+  jobByScene,
   MARKET_ITEMS,
   PLACE_NAMES,
   TREE_STAGES,
-  getMoneyMax,
-  getOrchardStep,
-  jobByScene,
 } from '../core/mathEngine';
 import type { GameSettings, GameState, JobId, MarketItemId, PlaceId, VillageGuide } from '../core/types';
 import { t } from '../i18n';
@@ -133,7 +133,12 @@ export class SceneOverlayController {
       this.cb.onTap();
       if (step.go) {
         this.cb.onGoPlace(step.go);
-      } else if (step.kind === 'water' || step.kind === 'fertilize' || step.kind === 'pesticide' || step.kind === 'robot') {
+      } else if (
+        step.kind === 'water' ||
+        step.kind === 'fertilize' ||
+        step.kind === 'pesticide' ||
+        step.kind === 'robot'
+      ) {
         this.cb.onOrchardAction(step.kind);
       }
     });
@@ -211,7 +216,7 @@ export class SceneOverlayController {
     this.cb.onNarrate(
       canSell
         ? `欢迎来到集市！篮子里有${state.apples}个苹果，可以卖掉换硬币，也可以买水、化肥、农药和小零食。`
-        : '欢迎来到集市！点一点想买的东西，带回家一起玩吧。'
+        : '欢迎来到集市！点一点想买的东西，带回家一起玩吧。',
     );
   }
 
@@ -290,7 +295,7 @@ export class SceneOverlayController {
     this.cb.onNarrate(
       isFull
         ? `存钱罐已经装满${moneyMax}个硬币啦，先去集市买点东西，再来干活吧！`
-        : `欢迎来到${job.sceneName}！可以点“装满小篮子”玩游戏，也可以开始${job.jobTitle}赚硬币哦！`
+        : `欢迎来到${job.sceneName}！可以点“装满小篮子”玩游戏，也可以开始${job.jobTitle}赚硬币哦！`,
     );
   }
 }
