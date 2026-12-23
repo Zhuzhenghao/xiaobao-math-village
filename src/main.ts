@@ -28,6 +28,7 @@ import {
 import {
   clearProfile,
   clearSave,
+  initStorage,
   loadProfile,
   loadSave,
   loadSettings,
@@ -98,6 +99,13 @@ class MathVillageApp {
 
   async start(): Promise<void> {
     registerSW({ immediate: true });
+    await initStorage();
+
+    this.settings = loadSettings();
+    const existing = loadSave(this.settings);
+    this.hasExistingSave = existing !== null;
+    this.state = existing || newState();
+    this.profile = loadProfile();
 
     this.sound.setSoundOn(this.settings.soundOn);
     this.sound.setBgmOn(this.settings.bgmOn);
